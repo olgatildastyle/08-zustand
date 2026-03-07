@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import {
   QueryClient,
   HydrationBoundary,
@@ -11,9 +12,31 @@ type Props = {
   params: Promise<{ id: string }>;
 };
 
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { id } = await params;
+  const note = await fetchNoteById(id);
+
+  return {
+    title: note.title,
+    description: note.content.slice(0, 120),
+    openGraph: {
+      title: note.title,
+      description: note.content.slice(0, 120),
+      url: `https://notehub.vercel.app/notes/${id}`,
+      images: [
+        {
+          url: 'https://ac.goit.global/fullstack/react/notehub-og-meta.jpg',
+          width: 1200,
+          height: 630,
+          alt: 'NoteHub',
+        },
+      ],
+    },
+  };
+}
+
 export default async function NoteDetails({ params }: Props) {
-  const resolvedParams = await params;
-  const id = resolvedParams?.id;
+  const { id } = await params;
 
   const queryClient = new QueryClient();
 

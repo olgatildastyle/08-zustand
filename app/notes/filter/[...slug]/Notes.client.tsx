@@ -13,6 +13,7 @@ import { useEffect, useState } from 'react';
 import toast, { Toaster } from 'react-hot-toast';
 import { useDebouncedCallback } from 'use-debounce';
 import css from './NotesClient.module.css';
+import Link from 'next/link';
 
 interface NotesClientByTagProps {
   tag: string;
@@ -39,7 +40,6 @@ export default function NotesClientByTag({ tag }: NotesClientByTagProps) {
     setPage(1);
   }, 300);
 
-  const openModal = () => setIsModalOpen(true);
   const closeModal = () => setIsModalOpen(false);
 
   useEffect(() => {
@@ -66,12 +66,12 @@ export default function NotesClientByTag({ tag }: NotesClientByTagProps) {
             onPageChange={setPage}
           />
         )}
-        <button onClick={openModal} className={css.button}>
+        <Link href="/notes/action/create" className={css.createBtn}>
           Create note +
-        </button>
+        </Link>
         {isModalOpen && (
           <Modal onClose={closeModal}>
-            <NoteForm onClose={closeModal} />
+            <NoteForm />
           </Modal>
         )}
       </header>
