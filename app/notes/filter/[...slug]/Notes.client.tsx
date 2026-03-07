@@ -1,8 +1,6 @@
 'use client';
 
 import Loading from '@/app/loading';
-import Modal from '@/components/Modal/Modal';
-import NoteForm from '@/components/NoteForm/NoteForm';
 import NoteList from '@/components/NoteList/NoteList';
 import Pagination from '@/components/Pagination/Pagination';
 import SearchBox from '@/components/SearchBox/SearchBox';
@@ -21,9 +19,8 @@ interface NotesClientByTagProps {
 
 export default function NotesClientByTag({ tag }: NotesClientByTagProps) {
   const [searchQuery, setSearchQuery] = useState('');
-  const [page, setPage] = useState(1);
-  const [isModalOpen, setIsModalOpen] = useState(false);
   const [inputValue, setInputValue] = useState('');
+  const [page, setPage] = useState(1);
 
   const { data, isLoading, isError } = useQuery({
     queryKey: ['notes', searchQuery, page, tag],
@@ -40,8 +37,6 @@ export default function NotesClientByTag({ tag }: NotesClientByTagProps) {
     setPage(1);
   }, 300);
 
-  const closeModal = () => setIsModalOpen(false);
-
   useEffect(() => {
     if (isError) {
       toast.error('There was an error, please try again...');
@@ -51,6 +46,7 @@ export default function NotesClientByTag({ tag }: NotesClientByTagProps) {
   return (
     <div className={css.app}>
       <Toaster position="top-right" />
+
       <header className={css.toolbar}>
         <SearchBox
           value={inputValue}
@@ -59,6 +55,7 @@ export default function NotesClientByTag({ tag }: NotesClientByTagProps) {
             updateSearchQuery(value);
           }}
         />
+
         {data && data.totalPages > 1 && (
           <Pagination
             totalPages={data.totalPages}
@@ -66,15 +63,12 @@ export default function NotesClientByTag({ tag }: NotesClientByTagProps) {
             onPageChange={setPage}
           />
         )}
+
         <Link href="/notes/action/create" className={css.createBtn}>
           Create note +
         </Link>
-        {isModalOpen && (
-          <Modal onClose={closeModal}>
-            <NoteForm />
-          </Modal>
-        )}
       </header>
+
       {isLoading && <Loading />}
 
       {data && data.notes.length > 0 && <NoteList notes={data.notes} />}
